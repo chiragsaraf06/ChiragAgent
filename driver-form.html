@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Check-In | LOGIHUB</title>
+
+    <style>
+      :root {
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+        --primary: #22c55e;
+        --accent: #38bdf8;
+        --border: rgba(148, 163, 184, 0.15);
+        --radius: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: radial-gradient(900px at 10% -10%, #2e1065, transparent),
+          radial-gradient(700px at 90% 10%, #022c22, transparent),
+          linear-gradient(180deg, #020617, #030712);
+        color: var(--text);
+      }
+
+      .screen {
+        min-height: 100vh;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .screen.active {
+        display: flex;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 420px;
+        background: rgba(2, 6, 23, 0.9);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 30px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 26px;
+      }
+      h2 {
+        margin: 6px 0 24px;
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        color: var(--muted);
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--primary), #16a34a);
+        color: #022c22;
+      }
+
+      .language-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+        max-height: 70vh;
+        overflow-y: auto;
+        padding: 10px;
+      }
+      .lang-item {
+        cursor: pointer;
+      }
+      .lang-circle {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 4px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #020617;
+        border: 1px solid var(--border);
+        font-size: 28px;
+        font-weight: 800;
+      }
+      .lang-label {
+        font-size: 12px;
+        line-height: 1.2;
+        min-height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .language-grid::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .language-grid::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+
+      .language-grid::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 10px;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px;
+        margin: 8px 0;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: #020617;
+        color: var(--text);
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="screen active" id="screen-1">
+      <div class="container">
+        <h1>Agent Check-In</h1>
+        <h2>LOGIHUB</h2>
+        <button id="startBtn">Start</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-2">
+      <div class="container">
+        <h2>Select Language:</h2>
+        <div class="language-grid">
+
+          <div class="lang-item" data-lang="en">
+            <div class="lang-circle">EN</div>
+            <div class="lang-label">English</div>
+          </div>
+          <div class="lang-item" data-lang="hi">
+            <div class="lang-circle">हि</div>
+            <div class="lang-label">हिंदी</div>
+          </div>
+          <div class="lang-item" data-lang="bn">
+            <div class="lang-circle">বাং</div>
+            <div class="lang-label">বাংলা</div>
+          </div>
+          <!-- <div class="lang-item" data-lang="ta">
+            <div class="lang-circle">த</div>
+            <div class="lang-label">தமிழ்</div>
+          </div>
+          <div class="lang-item" data-lang="te">
+            <div class="lang-circle">తె</div>
+            <div class="lang-label">తెలుగు</div>
+          </div> -->
+          <div class="lang-item" data-lang="mr">
+            <div class="lang-circle">मर</div>
+            <div class="lang-label">मराठी</div>
+          </div>
+          <!-- <div class="lang-item" data-lang="ur">
+            <div class="lang-circle">اردو</div>
+            <div class="lang-label">اردو</div>
+          </div>
+          <div class="lang-item" data-lang="gu">
+            <div class="lang-circle">ગુ</div>
+            <div class="lang-label">ગુજરાતી</div>
+          </div>
+          <div class="lang-item" data-lang="ml">
+            <div class="lang-circle">മ</div>
+            <div class="lang-label">മലയാളം</div>
+          </div>
+          <div class="lang-item" data-lang="kn">
+            <div class="lang-circle">ಕ</div>
+            <div class="lang-label">ಕನ್ನಡ</div>
+          </div>
+          <div class="lang-item" data-lang="pa">
+            <div class="lang-circle">ਪ</div>
+            <div class="lang-label">ਪੰਜਾਬੀ</div>
+          </div>
+          <div class="lang-item" data-lang="or">
+            <div class="lang-circle">ଓ</div>
+            <div class="lang-label">ଓଡ଼ିଆ</div>
+          </div>
+          <div class="lang-item" data-lang="as">
+            <div class="lang-circle">অ</div>
+            <div class="lang-label">অসমীয়া</div>
+          </div>
+          <div class="lang-item" data-lang="sa">
+            <div class="lang-circle">सं</div>
+            <div class="lang-label">संस्कृतम्</div>
+          </div>
+          <div class="lang-item" data-lang="ks">
+            <div class="lang-circle">ک</div>
+            <div class="lang-label">کٲشُر</div>
+          </div>
+          <div class="lang-item" data-lang="kok">
+            <div class="lang-circle">क</div>
+            <div class="lang-label">कोंकणी</div>
+          </div>
+          <div class="lang-item" data-lang="mni">
+            <div class="lang-circle">ꯃ</div>
+            <div class="lang-label">ꯃꯤꯇꯩ</div>
+          </div>
+          <div class="lang-item" data-lang="ne">
+            <div class="lang-circle">ने</div>
+            <div class="lang-label">नेपाली</div>
+          </div>
+
+          <div class="lang-item" data-lang="sd">
+            <div class="lang-circle">سن</div>
+            <div class="lang-label">سنڌي</div>
+          </div>
+          <div class="lang-item" data-lang="brx">
+            <div class="lang-circle">ब</div>
+            <div class="lang-label">बर'/बड़ो</div>
+          </div>
+          <div class="lang-item" data-lang="doi">
+            <div class="lang-circle">ड</div>
+            <div class="lang-label">डोगरी</div>
+          </div>
+          <div class="lang-item" data-lang="mai">
+            <div class="lang-circle">मै</div>
+            <div class="lang-label">मैथिली</div>
+          </div>
+          <div class="lang-item" data-lang="sat">
+            <div class="lang-circle">ᱥ</div>
+            <div class="lang-label">ᱥᱟᱱᱛᱟᱲᱤ</div>
+          </div> -->
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="screen-3">
+      <div class="container">
+        <h1>Driver Details</h1>
+        <input data-key="current_location" placeholder="Current Location" />
+        <input data-key="from" placeholder="Where from" />
+        <input data-key="to" placeholder="Where to" />
+        <input data-key="truck_no" placeholder="Truck number" />
+        <input data-key="station" placeholder="Station" />
+        <input data-key="driver_id" placeholder="Driver ID" />
+        <input data-key="driver_name" placeholder="Driver name" />
+        <button id="submitBtn">Submit</button>
+      </div>
+    </section>
+
+    <script src="./lang.js" defer></script>
+
+    <script defer>
+      document.addEventListener("DOMContentLoaded", () => {
+        const MAPS_API_KEY = "AIzaSyCyLGka-r5xz_EuopM9ZKMlDvLeRezQK0I";
+        const qs = (s) => document.querySelector(s);
+        const qsa = (s) => document.querySelectorAll(s);
+
+        function showScreen(n) {
+          qsa(".screen").forEach((s) => s.classList.remove("active"));
+          qs(`#screen-${n}`).classList.add("active");
+          if (n === 3) autoFillCurrentLocation();
+        }
+
+        qs("#startBtn").onclick = () => showScreen(2);
+
+        qsa(".lang-item").forEach((item) => {
+          item.onclick = async () => {
+            selectedLang = item.dataset.lang;
+
+            if (typeof loadLanguage === "function") {
+              await loadLanguage(selectedLang); 
+            }
+
+            showScreen(3); 
+          };
+        });
+
+        qs("#submitBtn").onclick = submitForm;
+
+        function getVal(k) {
+          return qs(`[data-key="${k}"]`).value.trim();
+        }
+
+        async function submitForm() {
+          const keys = [
+            "current_location",
+            "from",
+            "to",
+            "truck_no",
+            "station",
+            "driver_id",
+            "driver_name",
+          ];
+
+          if (keys.some((k) => !getVal(k))) {
+            alert(langData.fill_all_fields || "Fill all fields");
+            return;
+          }
+
+          const formData = {};
+          keys.forEach((k) => {
+            formData[k] = getVal(k);
+          });
+
+          const btn = document.getElementById("submitBtn");
+          btn.disabled = true;
+          btn.innerText = langData.saving || "Saving...";
+
+          try {
+  
+            const baseUrl = window.location.origin;
+            console.log("Using base URL:", baseUrl);
+
+            const response = await fetch(`${baseUrl}/submit`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(formData),
+            });
+
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.success) {
+              alert(langData.success || "✅ Data saved successfully!");
+              keys.forEach((k) => {
+                qs(`[data-key="${k}"]`).value = "";
+              });
+              showScreen(1); 
+            } else {
+              alert(
+                langData.error ||
+                  "❌ Error saving data: " + (result.error || "Unknown error")
+              );
+            }
+          } catch (error) {
+            console.error("Submit error details:", error);
+            alert(
+              "❌ Network error. Please try again. Error: " + error.message
+            );
+          } finally {
+            btn.disabled = false;
+            btn.innerText = langData.submit || "Submit";
+          }
+        }
+
+        function autoFillCurrentLocation() {
+          const input = qs('[data-key="current_location"]');
+          input.readOnly = true;
+          input.value = "Detecting...";
+
+          if (!navigator.geolocation) {
+            input.value = "MANUAL_ENTRY_REQUIRED";
+            input.readOnly = false;
+            return;
+          }
+          navigator.geolocation.getCurrentPosition(
+            async ({ coords }) => {
+              console.log("📍 Coordinates:", coords.latitude, coords.longitude);
+
+              const locations = await Promise.allSettled([
+                getLocationFromOpenStreetMap(coords),
+                getLocationFromIPAPI(coords),
+                getLocationFromBigDataCloud(coords),
+                getLocationFromGeoNames(coords),
+              ]);
+              const bestLocation = findBestLocation(locations, coords);
+              input.value = bestLocation;
+
+              if (isInHowrahArea(coords)) {
+                input.value = "HOWRAH";
+              }
+            },
+            (error) => {
+              input.value = "LOCATION_BLOCKED";
+              input.readOnly = false;
+            }
+          );
+        }
+
+        async function getLocationFromOpenStreetMap(coords) {
+          try {
+            const response = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.latitude}&lon=${coords.longitude}&zoom=12`
+            );
+            const data = await response.json();
+
+            if (data.address) {
+              if (isInHowrahArea(coords)) {
+                return "HOWRAH";
+              }
+              return (
+                data.address.city ||
+                data.address.town ||
+                data.address.village ||
+                data.address.municipality ||
+                data.address.county ||
+                "Unknown"
+              );
+            }
+          } catch (e) {
+            return null;
+          }
+        }
+
+        async function getLocationFromIPAPI(coords) {
+          try {
+            const response = await fetch("https://ipapi.co/json/");
+            const data = await response.json();
+            return data.city || null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        async function getLocationFromBigDataCloud(coords) {
+          try {
+            const response = await fetch(
+              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=en`
+            );
+            const data = await response.json();
+            return (
+              data.city || data.locality || data.principalSubdivision || null
+            );
+          } catch (e) {
+            return null;
+          }
+        }
+
+        async function getLocationFromGeoNames(coords) {
+          try {
+            const username = "demo"; 
+            const response = await fetch(
+              `http://api.geonames.org/findNearbyPlaceNameJSON?lat=${coords.latitude}&lng=${coords.longitude}&username=${username}`
+            );
+            const data = await response.json();
+            if (data.geonames && data.geonames[0]) {
+              return data.geonames[0].name;
+            }
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function isInHowrahArea(coords) {
+          const lat = coords.latitude;
+          const lon = coords.longitude;
+
+          const howrahBounds = {
+            minLat: 22.55, // South
+            maxLat: 22.62, // North
+            minLon: 88.25, // West
+            maxLon: 88.38, // East
+          };
+
+          return (
+            lat >= howrahBounds.minLat &&
+            lat <= howrahBounds.maxLat &&
+            lon >= howrahBounds.minLon &&
+            lon <= howrahBounds.maxLon
+          );
+        }
+
+        function findBestLocation(locationResults, coords) {
+          const validLocations = locationResults
+            .filter((result) => result.status === "fulfilled" && result.value)
+            .map((result) => result.value.toUpperCase());
+
+          console.log("📍 All detected locations:", validLocations);
+          if (validLocations.some((loc) => loc.includes("HOWRAH"))) {
+            return "HOWRAH";
+          }
+
+          if (isInHowrahArea(coords)) {
+            return "HOWRAH";
+          }
+
+          if (validLocations.length > 0) {
+            const counts = {};
+            validLocations.forEach((loc) => {
+              counts[loc] = (counts[loc] || 0) + 1;
+            });
+
+            const mostCommon = Object.keys(counts).reduce((a, b) =>
+              counts[a] > counts[b] ? a : b
+            );
+
+            return mostCommon;
+          }
+
+          return `${coords.latitude.toFixed(4)}, ${coords.longitude.toFixed(
+            4
+          )}`;
+        }
+      });
+    </script>
+  </body>
+</html>
